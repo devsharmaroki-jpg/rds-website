@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDS Website</title>
+    <meta name="description" content="Welcome to the official personal website of Roki Deb Sharma. Explore my journey, projects and activities.">
+
+<meta name="keywords" content="Roki Deb Sharma, RDS, Personal Website">
+
+<meta name="author" content="Roki Deb Sharma">
+
+<meta name="robots" content="index, follow">
+
+<meta name="theme-color" content="#111827">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+
+<div id="progress-bar"></div>
+    <!-- Loading Screen -->
+     <!-- Custom Cursor -->
+
+<div class="custom-cursor"></div>
+<!-- Animated Background -->
+
+<div id="particles"></div>
+
+<div id="loader">
+    <div class="loader-logo">RDS</div>
+    <div class="loader-circle"></div>
+    <p>Welcome to RDS</p>
+</div>
+<header>
+    <div class="logo">RDS</div>
+    <button id="theme-toggle" class="theme-btn">
+    ☀️ Light Mode
+</button>
+<button id="menu-toggle" class="menu-toggle" aria-label="Open Menu">
+    ☰
+</button>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+
+    <h1>Hello, I'm <span>Roki Deb Sharma</span></h1>
+
+    <h2>
+    <span id="typing-text"></span><span class="typing-cursor">|</span>
+</h2>
+
+    <p>
+        Welcome to RDS. Explore my journey,
+        projects and activities.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#about" class="btn">About Me</a>
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+
+</section>
+<div class="profile-card">
+
+    <img src="images/roki1.jpg" alt="Roki Deb Sharma" class="profile-img">
+
+    <h2>Roki Deb Sharma</h2>
+
+    <p>Welcome to my personal website.</p>
+
+    <a href="#contact" class="btn">Contact Me</a>
+
+</div>
+<div class="social-links">
+
+    <h2>Connect With Me</h2>
+
+    <a href="https://facebook.com/" target="_blank">Facebook</a>
+
+    <a href="https://instagram.com/" target="_blank">Instagram</a>
+
+    <a href="https://youtube.com/" target="_blank">YouTube</a>
+
+</div>
+<!-- About Section -->
+<section id="about">
+    <h2>About Me</h2>
+    <p>Hi! I am Roki Deb Sharma. Welcome to my website.</p>
+</section>
+
+<!-- Services Section -->
+<section id="services">
+    <h2>My Services</h2>
+    <p>Welcome to RDS. Explore my work and projects.</p>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+
+    <h2>Contact Me</h2>
+
+    <form class="contact-form"
+      id="contact-form"
+      action="https://formspree.io/f/mdegrode"
+      method="POST">
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Your Name"
+        required
+    >
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Your Email"
+        required
+    >
+
+    <textarea
+        name="message"
+        placeholder="Your Message"
+        rows="5"
+        required
+    ></textarea>
+
+    <button type="submit" id="submit-btn">
+        Send Message
+    </button>
+
+    <p id="form-status" role="status" aria-live="polite"></p>
+
+</form>
+
+</section>
+<!-- Visitor Counter -->
+
+<div class="visitor-counter">
+    <h2>Website Visitors</h2>
+
+    <div class="visitor-number">
+    <span>👁️</span>
+    <div class="counterapi" style="min-height:44px"></div>
+</div>
+
+    <p>Thank you for visiting RDS!</p>
+</div>
+
+<footer class="footer">
+
+    <h2>RDS</h2>
+
+    <p>Roki Deb Sharma</p>
+
+    <div class="online-status">
+    <span class="online-dot"></span>
+    RDS Website – Online
+</div>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <p class="copyright">
+    © <span id="current-year"></span> RDS. All Rights Reserved.
+</p>
+
+</footer>
+<!-- Back To Top Button -->
+
+<button id="back-to-top" title="Go to Top">
+    ↑
+</button>
+<script src="https://counterapi.com/c.js" async></script>
+<script src="script.js"></script>
+</body>
+</html>
