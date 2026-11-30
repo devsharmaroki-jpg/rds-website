@@ -1708,3 +1708,88 @@ header nav a.active-link::after {
         font-size: 23px;
     }
 }
+
+/* RDS Social Media Buttons */
+
+.social-links {
+    text-align: center;
+    margin: 50px auto;
+}
+
+.social-links h2 {
+    margin-bottom: 25px;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 24px;
+    margin: 8px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.social-btn i {
+    font-size: 22px;
+}
+
+.social-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.facebook {
+    background: #1877F2;
+}
+
+.instagram {
+    background: linear-gradient(45deg, #feda75, #d62976, #962fbf, #4f5bd5);
+}
+
+.youtube {
+    background: #FF0000;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    .social-btn {
+        padding: 12px 18px;
+        margin: 6px;
+    }
+}
+
+/* Social Media Icon Colors */
+
+.facebook i {
+    color: #ffffff;
+}
+
+.instagram i {
+    color: #ffffff;
+}
+
+.youtube i {
+    color: #ffffff;
+}
+/* Original Social Media Logo Colors */
+
+.facebook i {
+    color: #1877F2;
+}
+
+.instagram i {
+    background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.youtube i {
+    color: #FF0000;
+}
