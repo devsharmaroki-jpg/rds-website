@@ -312,3 +312,215 @@ const yearElement = document.getElementById("current-year");
 if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
+// RDS Gallery Lightbox
+
+document.querySelectorAll(".gallery-container img").forEach(image => {
+    image.addEventListener("click", () => {
+        const lightbox = document.createElement("div");
+
+        lightbox.className = "gallery-lightbox";
+
+        lightbox.innerHTML = `
+            <span class="lightbox-close">&times;</span>
+            <img src="${image.src}" alt="${image.alt}">
+        `;
+
+        document.body.appendChild(lightbox);
+
+        lightbox.addEventListener("click", () => {
+            lightbox.remove();
+        });
+    });
+});
+
+// RDS Private Gallery
+
+const SUPABASE_URL = "https://nvurdpqzsghdgugjvjcm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ub887LaAGHtqJG9H8HKd_Q_1dw8uzps";
+
+const galleryBox = document.querySelector(".gallery-container");
+
+async function loadRDSGallery(pin = "") {
+    try {
+        const response = await fetch(
+            `${SUPABASE_URL}/functions/v1/rds-gallery-access`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": SUPABASE_KEY
+                },
+                body: JSON.stringify({ pin })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!result.success) {
+            alert("ছবি লোড করা যায়নি!");
+            return;
+        }
+
+        galleryBox.innerHTML = "";
+
+        result.photos.forEach(photo => {
+            if (!photo.signedUrl) return;
+
+            const img = document.createElement("img");
+            img.src = photo.signedUrl;
+            img.alt = "RDS Private Photo";
+            galleryBox.appendChild(img);
+        });
+
+    } catch (error) {
+        console.error(error);
+        alert("সংযোগে সমস্যা হয়েছে!");
+    }
+}
+loadRDSGallery();
+// RDS Gallery PIN Unlock
+
+async function unlockRDSGallery() {
+    const pin = document.getElementById("galleryPin").value.trim();
+
+    if (!pin) {
+        alert("Please enter your PIN!");
+        return;
+    }
+
+    await loadRDSGallery(pin);
+
+    const gallery = document.querySelector(".gallery-lock");
+
+    if (gallery && document.querySelectorAll(".gallery-container img").length > 0) {
+        gallery.style.display = "none";
+    }
+}
+
+// RDS Gallery Lightbox with Download
+
+(function () {
+    const box = document.querySelector(".gallery-container");
+    if (!box) return;
+
+    function openPhoto(index) {
+        const photos = [...box.querySelectorAll("img")];
+
+        const lightbox = document.createElement("div");
+        lightbox.className = "gallery-lightbox";
+        lightbox.id = "rdsAutoLightbox";
+
+        lightbox.innerHTML = `
+            <button class="gallery-prev">&#10094;</button>
+            <img class="gallery-preview" alt="RDS Photo">
+            <button class="gallery-next">&#10095;</button>
+            <button class="gallery-close">&times;</button>
+            <button class="gallery-download">⬇ Download</button>
+        `;
+
+        document.body.appendChild(lightbox);
+
+        let current = index;
+        const preview = lightbox.querySelector(".gallery-preview");
+        const prev = lightbox.querySelector(".gallery-prev");
+        const next = lightbox.querySelector(".gallery-next");
+        const download = lightbox.querySelector(".gallery-download");
+
+        function showPhoto() {
+            preview.src = photos[current].src;
+            prev.style.display = current === 0 ? "none" : "block";
+            next.style.display =
+                current === photos.length - 1 ? "none" : "block";
+        }
+
+        prev.onclick = () => {
+            if (current > 0) {
+                current--;
+                showPhoto();
+            }
+        };
+
+        next.onclick = () => {
+            if (current < photos.length - 1) {
+                current++;
+                showPhoto();
+            }
+        };
+
+        download.onclick = async () => {
+            try {
+                const response = await fetch(photos[current].src);
+                if (!response.ok) throw new Error("Download failed");
+
+                const blob = await response.blob();
+                const url = URL.createObjectURL(blob);
+
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = `RDS-Photo-${current + 1}.jpg`;
+                link.click();
+
+                URL.revokeObjectURL(url);
+            } catch (error) {
+                alert("ডাউনলোড হচ্ছে না। আবার চেষ্টা করো!");
+            }
+        };
+
+        lightbox.querySelector(".gallery-close").onclick = () => lightbox.remove();
+
+        lightbox.onclick = (e) => {
+            if (e.target === lightbox) lightbox.remove();
+        };
+
+        showPhoto();
+    }
+
+    box.addEventListener("click", function (e) {
+        if (e.target.tagName !== "IMG") return;
+
+        const photos = [...box.querySelectorAll("img")];
+        openPhoto(photos.indexOf(e.target));
+    });
+
+    document.addEventListener("keydown", function (e) {
+        const lightbox = document.getElementById("rdsAutoLightbox");
+        if (!lightbox) return;
+
+        if (e.key === "Escape") lightbox.remove();
+        if (e.key === "ArrowRight") lightbox.querySelector(".gallery-next").click();
+        if (e.key === "ArrowLeft") lightbox.querySelector(".gallery-prev").click();
+    });
+})();
+
+// RDS Total Gallery Photo Counter
+
+const galleryObserver = new MutationObserver(() => {
+    const photos = document.querySelectorAll(".gallery-container img");
+    const counter = document.getElementById("totalGalleryPhotos");
+
+    if (counter) {
+        counter.textContent = photos.length;
+    }
+});
+
+const galleryContainer = document.querySelector(".gallery-container");
+
+if (galleryContainer) {
+    galleryObserver.observe(galleryContainer, {
+        childList: true
+    });
+}
+// RDS Gallery Enter Key Support
+
+document.addEventListener("DOMContentLoaded", function () {
+    const pinInput = document.getElementById("galleryPin");
+
+    if (pinInput) {
+        pinInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                unlockRDSGallery();
+            }
+        });
+    }
+});

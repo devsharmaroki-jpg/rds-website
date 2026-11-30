@@ -1040,3 +1040,357 @@ header nav a.active-link::after {
         transform: scale(1.5);
     }
 }
+/* RDS Photo Gallery */
+
+.gallery-section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.gallery-section h2 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.gallery-section p {
+    margin-bottom: 35px;
+    opacity: 0.7;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.gallery-container img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 18px;
+    transition: 0.4s ease;
+    cursor: pointer;
+}
+
+.gallery-container img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+/* RDS Gallery Lightbox */
+
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    padding: 20px;
+    animation: lightboxFade 0.3s ease;
+}
+
+.gallery-lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+}
+
+@keyframes lightboxFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* RDS Private Gallery */
+
+.gallery-lock {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px auto;
+}
+
+.gallery-lock input {
+    padding: 14px 18px;
+    border: 2px solid #888;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+}
+
+.gallery-lock button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #6c4cff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gallery-lock button:hover {
+    transform: translateY(-3px);
+    background: #5033d5;
+}
+
+/* RDS Gallery Thumbnail */
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 180px));
+    justify-content: center;
+    gap: 15px;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.gallery-container img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.gallery-container img:hover {
+    transform: scale(1.05);
+}
+
+/* RDS Gallery Mobile Layout */
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px;
+    max-width: 900px;
+    margin: 25px auto;
+}
+
+.gallery-container img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .gallery-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* RDS Gallery Responsive Design */
+
+.gallery-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 15px;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.gallery-container img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-container img:hover {
+    transform: translateY(-7px) scale(1.03);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .gallery-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .gallery-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .gallery-container img {
+        height: 150px;
+        border-radius: 12px;
+    }
+}
+
+/* RDS Gallery Slider */
+
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+}
+
+.gallery-preview {
+    max-width: 85%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.gallery-prev,
+.gallery-next,
+.gallery-close {
+    position: absolute;
+    border: none;
+    color: white;
+    background: rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.gallery-prev,
+.gallery-next {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55px;
+    height: 55px;
+    font-size: 25px;
+}
+
+.gallery-prev {
+    left: 25px;
+}
+
+.gallery-next {
+    right: 25px;
+}
+
+.gallery-close {
+    top: 20px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    font-size: 30px;
+}
+
+.gallery-prev:hover,
+.gallery-next:hover,
+.gallery-close:hover {
+    background: #6c4cff;
+}
+
+@media (max-width: 600px) {
+    .gallery-lightbox {
+        padding: 45px 10px;
+    }
+
+    .gallery-preview {
+        max-width: 90%;
+        max-height: 75vh;
+    }
+
+    .gallery-prev {
+        left: 5px;
+    }
+
+    .gallery-next {
+        right: 5px;
+    }
+}
+
+/* RDS Gallery Small Arrows */
+
+.gallery-prev,
+.gallery-next,
+.gallery-close {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 18px !important;
+    border-radius: 50%;
+}
+
+.gallery-prev {
+    left: 15px !important;
+}
+
+.gallery-next {
+    right: 15px !important;
+}
+
+.gallery-close {
+    width: 35px !important;
+    height: 35px !important;
+    font-size: 25px !important;
+}
+.gallery-download {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    background: #6c4cff;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.gallery-download:hover {
+    background: #5135d9;
+}
+/* RDS Gallery Photo Counter */
+
+.gallery-counter {
+    display: inline-block;
+    margin: 15px auto;
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #6c4cff, #9b59ff);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 30px;
+    box-shadow: 0 5px 20px rgba(108, 76, 255, 0.3);
+    text-align: center;
+}
+
+.gallery-counter span {
+    font-size: 21px;
+    font-weight: bold;
+    margin-left: 5px;
+}
