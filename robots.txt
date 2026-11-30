@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devsharmaroki-jpg.github.io/rds-website/sitemap.xml
