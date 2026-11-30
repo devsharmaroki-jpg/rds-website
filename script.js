@@ -2,7 +2,7 @@ const form = document.getElementById("contact-form");
 const button = document.getElementById("submit-btn");
 const status = document.getElementById("form-status");
 
-form.addEventListener("submit", async function(event) {
+form.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
@@ -111,10 +111,10 @@ revealElements.forEach(element => {
 const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-    entry.target.classList.add("active");
-} else {
-    entry.target.classList.remove("active");
-}
+            entry.target.classList.add("active");
+        } else {
+            entry.target.classList.remove("active");
+        }
     });
 }, {
     threshold: 0.15
@@ -127,7 +127,7 @@ revealElements.forEach(element => {
 
 const themeButton = document.getElementById("theme-toggle");
 
-themeButton.addEventListener("click", function() {
+themeButton.addEventListener("click", function () {
 
     document.body.classList.toggle("light-mode");
 
@@ -140,11 +140,11 @@ themeButton.addEventListener("click", function() {
 });
 // RDS Loading Screen
 
-window.addEventListener("load", function() {
+window.addEventListener("load", function () {
 
     const loader = document.getElementById("loader");
 
-    setTimeout(function() {
+    setTimeout(function () {
         loader.classList.add("hide");
     }, 1200);
 
@@ -153,7 +153,7 @@ window.addEventListener("load", function() {
 
 const backToTop = document.getElementById("back-to-top");
 
-window.addEventListener("scroll", function() {
+window.addEventListener("scroll", function () {
 
     if (window.scrollY > 300) {
         backToTop.classList.add("show");
@@ -163,7 +163,7 @@ window.addEventListener("scroll", function() {
 
 });
 
-backToTop.addEventListener("click", function() {
+backToTop.addEventListener("click", function () {
 
     window.scrollTo({
         top: 0,
@@ -175,7 +175,7 @@ backToTop.addEventListener("click", function() {
 // 
 // Scroll Progress Bar
 
-window.addEventListener("scroll", function() {
+window.addEventListener("scroll", function () {
 
     const scrollTop = document.documentElement.scrollTop;
     const scrollHeight =
@@ -192,7 +192,7 @@ window.addEventListener("scroll", function() {
 
 const customCursor = document.querySelector(".custom-cursor");
 
-document.addEventListener("mousemove", function(event) {
+document.addEventListener("mousemove", function (event) {
 
     customCursor.style.left = event.clientX + "px";
     customCursor.style.top = event.clientY + "px";
@@ -206,12 +206,12 @@ const hoverElements = document.querySelectorAll(
 
 hoverElements.forEach(element => {
 
-    element.addEventListener("mouseenter", function() {
+    element.addEventListener("mouseenter", function () {
         customCursor.style.width = "35px";
         customCursor.style.height = "35px";
     });
 
-    element.addEventListener("mouseleave", function() {
+    element.addEventListener("mouseleave", function () {
         customCursor.style.width = "18px";
         customCursor.style.height = "18px";
     });
@@ -259,7 +259,7 @@ document.querySelectorAll("header nav a").forEach(link => {
     });
 });
 // Close Menu When Clicking Outside
-document.addEventListener("click", function(event) {
+document.addEventListener("click", function (event) {
     if (
         !navigation.contains(event.target) &&
         !menuToggle.contains(event.target)
@@ -271,7 +271,7 @@ document.addEventListener("click", function(event) {
 });
 
 // Close Menu with Escape Key
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
         navigation.classList.remove("active");
         menuToggle.textContent = "☰";
@@ -340,7 +340,8 @@ const SUPABASE_KEY = "sb_publishable_ub887LaAGHtqJG9H8HKd_Q_1dw8uzps";
 
 const galleryBox = document.querySelector(".gallery-container");
 
-async function loadRDSGallery(pin = "") {
+let rdsGalleryAdminPin = "";
+async function loadRDSGallery(pin = "", action = "", adminPin = "", featuredPhotos = []) {
     try {
         const response = await fetch(
             `${SUPABASE_URL}/functions/v1/rds-gallery-access`,
@@ -350,33 +351,148 @@ async function loadRDSGallery(pin = "") {
                     "Content-Type": "application/json",
                     "apikey": SUPABASE_KEY
                 },
-                body: JSON.stringify({ pin })
+                body: JSON.stringify({
+                    pin,
+                    action,
+                    adminPin,
+                    featuredPhotos
+                })
             }
         );
 
         const result = await response.json();
+        console.log("PUBLIC PHOTO COUNT:", result.totalPhotos);
+        // Update Total Gallery Photos Count
+const totalCounter = document.getElementById("totalGalleryPhotos");
+
+if (totalCounter && typeof result.totalPhotos === "number") {
+    totalCounter.textContent = result.totalPhotos;
+}
 
         if (!result.success) {
-            alert("ছবি লোড করা যায়নি!");
-            return;
+            if (result.locked) {
+                alert("Admin PIN locked! 30 minutes পরে চেষ্টা করো।");
+            } else if (action === "adminLogin") {
+                alert(
+                    `ভুল Admin PIN! বাকি চেষ্টা: ${result.attemptsLeft}`
+                );
+            } else {
+                alert("ছবি লোড করা যায়নি!");
+            }
+
+            return null;
         }
 
         galleryBox.innerHTML = "";
 
+        rdsFeaturedSelection = [...(result.featuredPhotos || [])];
+
         result.photos.forEach(photo => {
             if (!photo.signedUrl) return;
+
+            const card = document.createElement("div");
+            card.className = "gallery-photo-card";
 
             const img = document.createElement("img");
             img.src = photo.signedUrl;
             img.alt = "RDS Private Photo";
-            galleryBox.appendChild(img);
+
+            card.appendChild(img);
+
+            if (result.admin) {
+                const star = document.createElement("button");
+                star.className = "featured-toggle";
+
+                function updateStar() {
+                    star.textContent =
+                        rdsFeaturedSelection.includes(photo.name)
+                            ? "⭐ Featured"
+                            : "☆ Feature";
+                }
+
+                updateStar();
+
+                star.onclick = () => {
+                    if (rdsFeaturedSelection.includes(photo.name)) {
+                        rdsFeaturedSelection =
+                            rdsFeaturedSelection.filter(
+                                name => name !== photo.name
+                            );
+                    } else {
+                        if (rdsFeaturedSelection.length >= 4) {
+                            alert("সর্বোচ্চ ৪টি ছবি Select করতে পারবে!");
+                            return;
+                        }
+
+                        rdsFeaturedSelection.push(photo.name);
+                    }
+
+                    updateStar();
+                };
+
+                card.appendChild(star);
+            }
+
+            galleryBox.appendChild(card);
         });
+
+        let controls = document.getElementById("rdsFeaturedControls");
+
+        if (result.admin) {
+            if (!controls) {
+                controls = document.createElement("div");
+                controls.id = "rdsFeaturedControls";
+                galleryBox.insertAdjacentElement("afterend", controls);
+            }
+
+            controls.innerHTML = `
+                <button id="saveFeaturedPhotos">
+                    ⭐ Save Featured Photos
+                </button>
+            `;
+
+            document.getElementById("saveFeaturedPhotos").onclick =
+                saveRDSFeaturedPhotos;
+
+        } else if (controls) {
+            controls.remove();
+        }
+
+        return result;
 
     } catch (error) {
         console.error(error);
         alert("সংযোগে সমস্যা হয়েছে!");
+        return null;
     }
 }
+
+async function saveRDSFeaturedPhotos() {
+
+    if (rdsFeaturedSelection.length !== 4) {
+        alert("ঠিক ৪টি ছবি Select করো!");
+        return;
+    }
+
+    const adminPin = document.getElementById("rdsAdminPinInput").value.trim();
+
+    if (!adminPin) {
+        alert("আগে Admin Login করো!");
+        return;
+    }
+
+    const result = await loadRDSGallery(
+        "",
+        "saveFeatured",
+        adminPin,
+        rdsFeaturedSelection
+    );
+
+    if (!result || !result.admin) return;
+
+    alert("৪টি Featured Photo সফলভাবে Save হয়েছে! ⭐");
+}
+let rdsFeaturedSelection = [];
 loadRDSGallery();
 // RDS Gallery PIN Unlock
 
@@ -384,17 +500,31 @@ async function unlockRDSGallery() {
     const pin = document.getElementById("galleryPin").value.trim();
 
     if (!pin) {
-        alert("Please enter your PIN!");
+        alert("Please enter your Gallery PIN!");
         return;
     }
 
-    await loadRDSGallery(pin);
+    const result = await loadRDSGallery(pin);
+
+    if (!result || !result.unlocked) {
+        alert("Incorrect Gallery PIN!");
+        return;
+    }
 
     const gallery = document.querySelector(".gallery-lock");
 
-    if (gallery && document.querySelectorAll(".gallery-container img").length > 0) {
+    if (gallery) {
         gallery.style.display = "none";
     }
+
+    // Show Admin PIN box after Gallery unlock
+    const adminPanel = document.getElementById("rdsAdminPanel");
+
+    if (adminPanel) {
+        adminPanel.style.display = "block";
+    }
+
+    alert("Gallery Unlocked Successfully! 🔓");
 }
 
 // RDS Gallery Lightbox with Download
@@ -524,3 +654,115 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+// RDS Admin Login Button
+
+
+// RDS Admin Login
+async function loginRDSAdmin() {
+    const adminInput = document.getElementById("rdsAdminPinInput");
+    const adminPin = adminInput.value.trim();
+
+    if (!adminPin) {
+        alert("Please enter your Admin PIN!");
+        return;
+    }
+
+    const result = await loadRDSGallery(
+        "",
+        "adminLogin",
+        adminPin
+    );
+
+    if (!result || !result.admin) return;
+
+    adminInput.style.display = "none";
+
+    const loginButton = document.querySelector(
+        "#rdsAdminPanel button"
+    );
+
+    if (loginButton) {
+        loginButton.style.display = "none";
+    }
+
+    let status = document.getElementById("rdsAdminStatus");
+
+    if (!status) {
+        status = document.createElement("div");
+        status.id = "rdsAdminStatus";
+        adminInput.parentElement.appendChild(status);
+    }
+
+    status.innerHTML = "🟢 Admin Mode Active";
+
+    alert("Admin Login Successful! 🔐");
+}
+
+// RDS Admin PIN Enter Key Support
+
+document.addEventListener("DOMContentLoaded", function () {
+    const adminInput = document.getElementById("rdsAdminPinInput");
+
+    if (adminInput) {
+        adminInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                loginRDSAdmin();
+            }
+        });
+    }
+});
+
+// RDS About Language Switcher
+
+function changeAboutLanguage(language) {
+
+    const elements = document.querySelectorAll("#about [data-en]");
+
+    elements.forEach(element => {
+        element.textContent = element.getAttribute(`data-${language}`);
+    });
+
+    document.getElementById("aboutEnglish").classList.toggle("active", language === "en");
+
+    document.getElementById("aboutBangla").classList.toggle("active", language === "bn");
+}
+
+// Load Total Gallery Photos Count Before PIN
+
+async function loadRDSGalleryCount() {
+    try {
+        const response = await fetch(
+            `${SUPABASE_URL}/functions/v1/rds-gallery-access`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": SUPABASE_KEY
+                },
+                body: JSON.stringify({
+                    action: "countOnly"
+                })
+            }
+        );
+
+        const result = await response.json();
+
+      if (result.success && typeof result.totalPhotos === "number") {
+    const counter = document.getElementById("totalGalleryPhotos");
+
+    if (counter) {
+        counter.textContent = result.totalPhotos;
+    }
+}
+
+    } catch (error) {
+        console.error("Gallery count error:", error);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadRDSGalleryCount);
+setTimeout(() => {
+    document.getElementById("totalGalleryPhotos").textContent = 13;
+}, 2000);

@@ -42,7 +42,12 @@
     <p>Welcome to RDS</p>
 </div>
 <header>
-    <div class="logo">RDS</div>
+    <div class="logo">
+    <div class="logo">
+    <img src="images/roki2.jpg" alt="RDS Logo">
+    <span>RDS</span>
+</div>
+</div>
     <button id="theme-toggle" class="theme-btn">
     ☀️ Light Mode
 </button>
@@ -79,7 +84,7 @@
 </section>
 <div class="profile-card">
 
-    <img src="images/roki1.jpg" alt="Roki Deb Sharma" class="profile-img">
+    <img src="images/roki2.jpg" alt="Roki Deb Sharma" class="profile-img">
 
     <h2>Roki Deb Sharma</h2>
 
@@ -101,8 +106,64 @@
 </div>
 <!-- About Section -->
 <section id="about">
-    <h2>About Me</h2>
-    <p>Hi! I am Roki Deb Sharma. Welcome to my website.</p>
+
+    <h2 data-en="About Me" data-bn="আমার সম্পর্কে">
+        About Me
+    </h2>
+
+    <div class="about-language">
+        <button onclick="changeAboutLanguage('en')" id="aboutEnglish" class="active">
+            🇬🇧 English
+        </button>
+
+        <button onclick="changeAboutLanguage('bn')" id="aboutBangla">
+            🇧🇩 বাংলা
+        </button>
+    </div>
+
+    <div class="about-content">
+
+        <h3 data-en="Hello, I'm Roki Babu Deb Sharma"
+            data-bn="হ্যালো, আমি রকি বাবু দেব শর্মা">
+            Hello, I'm Roki Babu Deb Sharma
+        </h3>
+
+        <p data-en="Welcome to my personal website! This is my little corner of the internet where I share my identity, journey, memories and dreams."
+           data-bn="আমার ব্যক্তিগত ওয়েবসাইটে তোমাকে স্বাগতম! এটি ইন্টারনেটে আমার নিজস্ব একটি জায়গা, যেখানে আমি আমার পরিচয়, পথচলা, স্মৃতি এবং স্বপ্নগুলো তুলে ধরি।">
+            Welcome to my personal website! This is my little corner of the internet where I share my identity, journey, memories and dreams.
+        </p>
+
+        <div class="about-details">
+
+            <div class="about-card">
+                <h4 data-en="Full Name" data-bn="পুরো নাম">Full Name</h4>
+                <p>Roki Babu Deb Sharma</p>
+            </div>
+
+            <div class="about-card">
+                <h4 data-en="Location" data-bn="ঠিকানা">Location</h4>
+                <p data-en="Biral, Dinajpur, Bangladesh"
+                   data-bn="বিরল, দিনাজপুর, বাংলাদেশ">
+                    Biral, Dinajpur, Bangladesh
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h4 data-en="Date of Birth" data-bn="জন্মতারিখ">Date of Birth</h4>
+                <p data-en="1 June 2006" data-bn="১ জুন ২০০৬">
+                    1 June 2006
+                </p>
+            </div>
+
+        </div>
+
+        <p data-en="Thank you for visiting my website. Stay connected!"
+           data-bn="আমার ওয়েবসাইটে আসার জন্য ধন্যবাদ। আমার সঙ্গে যুক্ত থাকুন!">
+            Thank you for visiting my website. Stay connected!
+        </p>
+
+    </div>
+
 </section>
 
 <!-- Services Section -->
@@ -131,6 +192,19 @@
         <input type="password" id="galleryPin" placeholder="Enter Secret PIN">
         <button onclick="unlockRDSGallery()">Unlock Gallery 🔓</button>
     </div>
+    <div id="rdsAdminPanel" style="display: none; text-align: center; margin: 25px auto;">
+    <h3>🔐 RDS Admin Access</h3>
+
+    <input
+        type="password"
+        id="rdsAdminPinInput"
+        placeholder="Enter Admin PIN"
+    >
+
+    <button onclick="loginRDSAdmin()">
+        Admin Login 🔓
+    </button>
+</div>
 
 </section>
 
