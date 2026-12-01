@@ -1793,3 +1793,245 @@ header nav a.active-link::after {
 .youtube i {
     color: #FF0000;
 }
+
+/* RDS FARM Section */
+.farm-section {
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #e8f5e9, #ffffff);
+    border-radius: 20px;
+    margin: 40px 0;
+}
+
+.farm-section h2 {
+    font-size: 36px;
+    color: #2e7d32;
+    margin-bottom: 15px;
+}
+
+.farm-section h3 {
+    color: #388e3c;
+    margin: 25px 0 15px;
+}
+
+.farm-section p {
+    max-width: 750px;
+    margin: 12px auto;
+    line-height: 1.8;
+    color: #444;
+    font-size: 16px;
+}
+
+/* RDS FARM Banner */
+.farm-banner {
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    display: block;
+    margin: 25px auto;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    object-fit: contain;
+}
+/* RDS FARM 5 Year Roadmap */
+
+.farm-roadmap {
+    margin-top: 60px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.farm-roadmap h2 {
+    color: #2e7d32;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+#farmYears {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.farm-year {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid #dcedc8;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+    text-align: left;
+}
+
+.farm-year:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(46, 125, 50, 0.15);
+}
+
+.farm-year h3 {
+    color: #2e7d32;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.farm-year p {
+    color: #444;
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+.year-photo {
+    margin-top: 20px;
+    width: 100%;
+    height: 220px;
+    box-sizing: border-box;
+    border: 2px dashed #a5d6a7;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #388e3c;
+    background: #f1f8e9;
+    text-align: center;
+    padding: 15px;
+    object-fit: cover;
+    overflow: hidden;
+}
+/* RDS FARM ADMIN DASHBOARD */
+
+#farmAdminControls {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #f5fff6;
+    border: 1px solid #b7e4c7;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 80, 30, 0.10);
+    text-align: left;
+}
+
+#farmAdminControls h3 {
+    text-align: center;
+    color: #176b38;
+    font-size: 24px;
+    margin-bottom: 22px;
+}
+
+#farmAdminControls input,
+#farmAdminControls select {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #c8dfce;
+    border-radius: 9px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background: white;
+}
+
+#farmAdminControls input:focus,
+#farmAdminControls select:focus {
+    outline: none;
+    border-color: #218c4a;
+}
+
+#farmAdminControls button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: #218c4a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#farmAdminControls button:hover {
+    background: #146c35;
+    transform: translateY(-2px);
+}
+
+#farmAdminControls label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 5px;
+    color: #176b38;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#farmAdminControls input,
+#farmAdminControls select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#farmAdminControls label:first-of-type {
+    margin-top: 5px;
+}
+/* RDS FARM FINANCIAL SUMMARY */
+
+.farm-finance-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.finance-box {
+    background: white;
+    padding: 18px 12px;
+    border-radius: 12px;
+    border: 1px solid #c8dfce;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 80, 30, 0.07);
+}
+
+.finance-box h4 {
+    color: #176b38;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.finance-box p {
+    font-size: 21px;
+    font-weight: bold;
+    color: #14532d;
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .farm-finance-summary {
+        grid-template-columns: 1fr;
+    }
+}
+#farmPhotoViewer {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#farmPhotoViewer img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.close-farm-photo {
+    position: absolute;
+    top: 15px;
+    right: 30px;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+}

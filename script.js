@@ -363,11 +363,11 @@ async function loadRDSGallery(pin = "", action = "", adminPin = "", featuredPhot
         const result = await response.json();
         console.log("PUBLIC PHOTO COUNT:", result.totalPhotos);
         // Update Total Gallery Photos Count
-const totalCounter = document.getElementById("totalGalleryPhotos");
+        const totalCounter = document.getElementById("totalGalleryPhotos");
 
-if (totalCounter && typeof result.totalPhotos === "number") {
-    totalCounter.textContent = result.totalPhotos;
-}
+        if (totalCounter && typeof result.totalPhotos === "number") {
+            totalCounter.textContent = result.totalPhotos;
+        }
 
         if (!result.success) {
             if (result.locked) {
@@ -695,8 +695,10 @@ async function loginRDSAdmin() {
     }
 
     status.innerHTML = "🟢 Admin Mode Active";
+    document.getElementById("farmAdminControls").style.display = "block";
 
     alert("Admin Login Successful! 🔐");
+
 }
 
 // RDS Admin PIN Enter Key Support
@@ -718,7 +720,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 function changeAboutLanguage(language) {
 
-    const elements = document.querySelectorAll("#about [data-en]");
+    const elements = document.querySelectorAll("#about [data-en], #rds-farm [data-en], nav [data-en]");
 
     elements.forEach(element => {
         element.textContent = element.getAttribute(`data-${language}`);
@@ -749,13 +751,13 @@ async function loadRDSGalleryCount() {
 
         const result = await response.json();
 
-      if (result.success && typeof result.totalPhotos === "number") {
-    const counter = document.getElementById("totalGalleryPhotos");
+        if (result.success && typeof result.totalPhotos === "number") {
+            const counter = document.getElementById("totalGalleryPhotos");
 
-    if (counter) {
-        counter.textContent = result.totalPhotos;
-    }
-}
+            if (counter) {
+                counter.textContent = result.totalPhotos;
+            }
+        }
 
     } catch (error) {
         console.error("Gallery count error:", error);
@@ -766,3 +768,261 @@ document.addEventListener("DOMContentLoaded", loadRDSGalleryCount);
 setTimeout(() => {
     document.getElementById("totalGalleryPhotos").textContent = 13;
 }, 2000);
+// RDS FARM - Load Yearly Progress
+
+async function loadRDSFarmYears() {
+    const farmYears = document.getElementById("farmYears");
+
+    try {
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/rds_farm_years?select=*&order=year_number.asc`,
+            {
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            const errorDetails = await response.text();
+
+            console.error(
+                "RDS FARM API ERROR:",
+                response.status,
+                errorDetails
+            );
+
+            throw new Error("Failed to load farm data");
+        }
+
+        const years = await response.json();
+        // Calculate RDS FARM Financial Summary
+
+        const totalInvestment = years.reduce(
+            (sum, year) => sum + Number(year.investment || 0), 0
+        );
+
+        const totalIncome = years.reduce(
+            (sum, year) => sum + Number(year.income || 0), 0
+        );
+
+        const totalExpense = years.reduce(
+            (sum, year) => sum + Number(year.expense || 0), 0
+        );
+
+        const totalProfit = totalIncome - totalExpense;
+
+        document.getElementById("totalFarmInvestment").textContent =
+            "৳" + totalInvestment.toLocaleString("en-IN");
+
+        document.getElementById("totalFarmIncome").textContent =
+            "৳" + totalIncome.toLocaleString("en-IN");
+
+        document.getElementById("totalFarmExpense").textContent =
+            "৳" + totalExpense.toLocaleString("en-IN");
+
+        document.getElementById("totalFarmProfit").textContent =
+            "৳" + totalProfit.toLocaleString("en-IN");
+
+        farmYears.innerHTML = "";
+
+        years.forEach(year => {
+            const profit = Number(year.income) - Number(year.expense);
+
+            const card = document.createElement("div");
+            card.className = "farm-year";
+
+            card.innerHTML = `
+                <h3>Year ${year.year_number} – ${year.title}</h3>
+                <p>Target: ${year.target || "Not set"}</p>
+                <p>Status: ${year.status === "complete" ? "🟢 Complete" : "🔴 Incomplete"}</p>
+                <p>Investment: ৳${year.investment}</p>
+                <p>Income: ৳${year.income}</p>
+                <p>Expense: ৳${year.expense}</p>
+                <p>Net Profit: ৳${profit}</p>
+                ${year.photo_url
+                    ? `<img src="${year.photo_url}" alt="Year ${year.year_number} Photo" class="year-photo" onclick="openFarmPhoto('${year.photo_url}')">`
+                    : `<div class="year-photo">Year ${year.year_number} Photo Coming Soon</div>`
+                }
+            `;
+
+            farmYears.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("RDS FARM Error:", error);
+        farmYears.textContent = "Unable to load RDS FARM progress.";
+    }
+}
+
+loadRDSFarmYears();
+// Save RDS FARM Progress
+
+async function saveRDSFarmYear() {
+    const adminPin = document.getElementById("rdsAdminPinInput").value.trim();
+    const year_number = Number(document.getElementById("farmYearSelect").value);
+
+    const updates = {
+        title: document.getElementById("farmTitle").value.trim(),
+        target: document.getElementById("farmTarget").value.trim(),
+        status: document.getElementById("farmStatus").value,
+        investment: Number(document.getElementById("farmInvestment").value),
+        income: Number(document.getElementById("farmIncome").value),
+        expense: Number(document.getElementById("farmExpense").value),
+        photo_url: document.getElementById("farmPhotoUrl").value.trim()
+    };
+
+    try {
+        const response = await fetch(
+            `${SUPABASE_URL}/functions/v1/smart-endpoint`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`
+                },
+                body: JSON.stringify({
+                    adminPin,
+                    year_number,
+                    updates
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Update failed");
+        }
+
+        alert("RDS FARM Progress Updated Successfully! 🌱");
+        await loadRDSFarmYears();
+
+    } catch (error) {
+        console.error("Farm Update Error:", error);
+        alert("Update Failed: " + error.message);
+    }
+}
+// Load Selected RDS FARM Year Details
+
+async function loadSelectedFarmYear() {
+    const yearNumber = document.getElementById("farmYearSelect").value;
+
+    try {
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/rds_farm_years?year_number=eq.${yearNumber}&select=*`,
+            {
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to load selected year");
+        }
+
+        const years = await response.json();
+        const year = years[0];
+
+        if (!year) return;
+        document.getElementById("farmTitle").value = year.title || "";
+        document.getElementById("farmTarget").value = year.target || "";
+        document.getElementById("farmStatus").value = year.status || "incomplete";
+        document.getElementById("farmInvestment").value = year.investment || 0;
+        document.getElementById("farmIncome").value = year.income || 0;
+        document.getElementById("farmExpense").value = year.expense || 0;
+        document.getElementById("farmPhotoUrl").value = year.photo_url || "";
+
+    } catch (error) {
+        console.error("Farm Year Load Error:", error);
+    }
+}
+async function uploadRDSFarmPhoto() {
+    const adminPin = document.getElementById("rdsAdminPinInput").value.trim();
+    const yearNumber = document.getElementById("farmYearSelect").value;
+    const photoInput = document.getElementById("farmPhotoFile");
+    const photo = photoInput.files[0];
+
+    if (!photo) {
+        alert("Please select a photo first!");
+        return;
+    }
+
+    if (photo.size > 5 * 1024 * 1024) {
+        alert("Photo size must be under 5MB!");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("adminPin", adminPin);
+    formData.append("year_number", yearNumber);
+    formData.append("photo", photo);
+
+    try {
+        const response = await fetch(
+            `${SUPABASE_URL}/functions/v1/smart-endpoint`,
+            {
+                method: "POST",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`
+                },
+                body: formData
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Photo upload failed");
+        }
+
+        document.getElementById("farmPhotoUrl").value = result.photo_url;
+
+        alert("Farm Photo Uploaded Successfully! 🌱");
+
+        photoInput.value = "";
+        await loadRDSFarmYears();
+
+    } catch (error) {
+        console.error("Photo Upload Error:", error);
+        alert("Upload Failed: " + error.message);
+    }
+}
+
+function openFarmPhoto(photoUrl) {
+    const viewer = document.getElementById("farmPhotoViewer");
+    const image = document.getElementById("farmPhotoViewerImg");
+
+    image.src = photoUrl;
+    farmPhotoZoom = 1;
+    image.style.transform = "scale(1)";
+    viewer.style.display = "flex";
+}
+
+function closeFarmPhoto() {
+    const viewer = document.getElementById("farmPhotoViewer");
+
+    viewer.style.display = "none";
+    document.getElementById("farmPhotoViewerImg").src = "";
+}
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeFarmPhoto();
+    }
+});
+let farmPhotoZoom = 1;
+
+document.getElementById("farmPhotoViewerImg").addEventListener("wheel", function (event) {
+    event.preventDefault();
+
+    farmPhotoZoom += event.deltaY < 0 ? 0.1 : -0.1;
+
+    farmPhotoZoom = Math.max(1, Math.min(3, farmPhotoZoom));
+
+    this.style.transform = `scale(${farmPhotoZoom})`;
+});
