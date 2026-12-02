@@ -833,19 +833,59 @@ async function loadRDSFarmYears() {
             const card = document.createElement("div");
             card.className = "farm-year";
 
-            card.innerHTML = `
-                <h3>Year ${year.year_number} – ${year.title}</h3>
-                <p>Target: ${year.target || "Not set"}</p>
-                <p>Status: ${year.status === "complete" ? "🟢 Complete" : "🔴 Incomplete"}</p>
-                <p>Investment: ৳${year.investment}</p>
-                <p>Income: ৳${year.income}</p>
-                <p>Expense: ৳${year.expense}</p>
-                <p>Net Profit: ৳${profit}</p>
-                ${year.photo_url
-                    ? `<img src="${year.photo_url}" alt="Year ${year.year_number} Photo" class="year-photo" onclick="openFarmPhoto('${year.photo_url}')">`
-                    : `<div class="year-photo">Year ${year.year_number} Photo Coming Soon</div>`
-                }
-            `;
+card.innerHTML = `
+    <h3>Year ${year.year_number} – ${year.title}</h3>
+
+    <p class="farm-calendar-year">
+        📅 ${year.calendar_year || (2026 + Number(year.year_number))}
+    </p>
+
+    <p>🎯 Target: ${year.target || "Not set"}</p>
+
+    <p class="farm-status ${year.status === "complete" ? "status-complete" : "status-incomplete"}">
+        ${year.status === "complete" ? "🟢 Complete" : "🔴 Incomplete"}
+    </p>
+
+    <div class="farm-progress">
+        <div class="farm-progress-info">
+            <span>🌱 Yearly Progress</span>
+            <strong>${Math.min(100, Math.max(0, Number(year.progress || 0)))}%</strong>
+        </div>
+
+        <div class="farm-progress-track">
+            <div class="farm-progress-fill"
+                style="width: ${Math.min(100, Math.max(0, Number(year.progress || 0)))}%">
+            </div>
+        </div>
+    </div>
+
+    <div class="farm-finance-grid">
+        <div class="farm-finance-item investment">
+            <span>💰 Investment</span>
+            <strong>৳${Number(year.investment || 0).toLocaleString("en-IN")}</strong>
+        </div>
+
+        <div class="farm-finance-item income">
+            <span>📈 Income</span>
+            <strong>৳${Number(year.income || 0).toLocaleString("en-IN")}</strong>
+        </div>
+
+        <div class="farm-finance-item expense">
+            <span>💸 Expense</span>
+            <strong>৳${Number(year.expense || 0).toLocaleString("en-IN")}</strong>
+        </div>
+
+        <div class="farm-finance-item profit">
+            <span>🟢 Net Profit</span>
+            <strong>৳${profit.toLocaleString("en-IN")}</strong>
+        </div>
+    </div>
+
+    ${year.photo_url
+        ? `<img src="${year.photo_url}" alt="Year ${year.year_number} Photo" class="year-photo" onclick="openFarmPhoto('${year.photo_url}')">`
+        : `<div class="year-photo">Year ${year.year_number} Photo Coming Soon</div>`
+    }
+`;
 
             farmYears.appendChild(card);
         });
@@ -866,6 +906,8 @@ async function saveRDSFarmYear() {
     const updates = {
         title: document.getElementById("farmTitle").value.trim(),
         target: document.getElementById("farmTarget").value.trim(),
+        calendar_year: Number(document.getElementById("farmCalendarYear").value),
+        progress: Number(document.getElementById("farmProgress").value),
         status: document.getElementById("farmStatus").value,
         investment: Number(document.getElementById("farmInvestment").value),
         income: Number(document.getElementById("farmIncome").value),
@@ -931,6 +973,8 @@ async function loadSelectedFarmYear() {
         if (!year) return;
         document.getElementById("farmTitle").value = year.title || "";
         document.getElementById("farmTarget").value = year.target || "";
+        document.getElementById("farmCalendarYear").value = year.calendar_year || "";
+        document.getElementById("farmProgress").value = year.progress || 0;
         document.getElementById("farmStatus").value = year.status || "incomplete";
         document.getElementById("farmInvestment").value = year.investment || 0;
         document.getElementById("farmIncome").value = year.income || 0;
