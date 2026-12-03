@@ -64,13 +64,13 @@
         </button>
 
         <nav>
-    <a href="#home" data-en="Home" data-bn="হোম">Home</a>
-    <a href="#about" data-en="About" data-bn="আমার সম্পর্কে">About</a>
-    <a href="#services" data-en="Services" data-bn="সেবাসমূহ">Services</a>
-    <a href="#gallery" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
-    <a href="#rds-farm" data-en="🌱 RDS FARM" data-bn="🌱 আরডিএস ফার্ম">🌱 RDS FARM</a>
-    <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
-</nav>
+            <a href="#home" data-en="Home" data-bn="হোম">Home</a>
+            <a href="#about" data-en="About" data-bn="আমার সম্পর্কে">About</a>
+            <a href="#services" data-en="Services" data-bn="সেবাসমূহ">Services</a>
+            <a href="#gallery" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
+            <a href="#rds-farm" data-en="🌱 RDS FARM" data-bn="🌱 আরডিএস ফার্ম">🌱 RDS FARM</a>
+            <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+        </nav>
     </header>
 
     <section id="home" class="hero">
@@ -233,155 +233,155 @@
     <section id="services">
         <h2>My Services</h2>
         <p>
-    Explore the services I offer today and discover what RDS
-    can bring to your digital journey.
-</p>
+            Explore the services I offer today and discover what RDS
+            can bring to your digital journey.
+        </p>
         <div class="service-card">
-    <div class="service-icon">💻</div>
-    <h3>Website Development</h3>
-    <p>
-        Creating modern, beautiful and responsive websites
-        for personal and business purposes.
-    </p>
-    <a href="#contact" class="btn">Contact Me</a>
-</div>
+            <div class="service-icon">💻</div>
+            <h3>Website Development</h3>
+            <p>
+                Creating modern, beautiful and responsive websites
+                for personal and business purposes.
+            </p>
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
     </section>
 
     <!-- Contact Section -->
-   <section id="gallery" class="gallery-section">
+    <section id="gallery" class="gallery-section">
 
-    <h2>My Photo Gallery</h2>
-    <p>Some Beautiful Moments of My Life</p>
+        <h2>My Photo Gallery</h2>
+        <p>Some Beautiful Moments of My Life</p>
 
-    <!-- Photos First -->
-    <div class="gallery-container"></div>
+        <!-- Photos First -->
+        <div class="gallery-container"></div>
 
-    <!-- Total Photos Counter -->
-    <div class="gallery-counter">
-        📸 Total Photos: <span id="totalGalleryPhotos">0</span>
-    </div>
+        <!-- Total Photos Counter -->
+        <div class="gallery-counter">
+            📸 Total Photos: <span id="totalGalleryPhotos">0</span>
+        </div>
 
-    <!-- PIN Unlock -->
-    <div class="gallery-lock">
-        <input type="password" id="galleryPin" placeholder="Enter Secret PIN">
-        <button onclick="unlockRDSGallery()">Unlock Gallery 🔓</button>
-    </div>
+        <!-- PIN Unlock -->
+        <div class="gallery-lock">
+            <input type="password" id="galleryPin" placeholder="Enter Secret PIN">
+            <button onclick="unlockRDSGallery()">Unlock Gallery 🔓</button>
+        </div>
 
-    <div id="rdsAdminPanel" style="display: none; text-align: center; margin: 25px auto;">
-        <h3>🔐 RDS Admin Access</h3>
+        <div id="rdsAdminPanel" style="display: none; text-align: center; margin: 25px auto;">
+            <h3>🔐 RDS Admin Access</h3>
 
-        <input type="password" id="rdsAdminPinInput" placeholder="Enter Admin PIN">
+            <input type="password" id="rdsAdminPinInput" placeholder="Enter Admin PIN">
 
-        <button onclick="loginRDSAdmin()">
-            Admin Login 🔓
-        </button>
+            <button onclick="loginRDSAdmin()">
+                Admin Login 🔓
+            </button>
 
-        <div id="farmAdminControls" style="display: none; margin-top: 25px;">
+            <div id="farmAdminControls" style="display: none; margin-top: 25px;">
 
-            <h3>🌱 RDS FARM Management</h3>
+                <h3>🌱 RDS FARM Management</h3>
 
-            <div class="farm-finance-summary">
+                <div class="farm-finance-summary">
 
-                <div class="finance-box">
-                    <h4>💰 Total Investment</h4>
-                    <p id="totalFarmInvestment">৳0</p>
+                    <div class="finance-box">
+                        <h4>💰 Total Investment</h4>
+                        <p id="totalFarmInvestment">৳0</p>
+                    </div>
+
+                    <div class="finance-box">
+                        <h4>📈 Total Income</h4>
+                        <p id="totalFarmIncome">৳0</p>
+                    </div>
+
+                    <div class="finance-box">
+                        <h4>💸 Total Expense</h4>
+                        <p id="totalFarmExpense">৳0</p>
+                    </div>
+
+                    <div class="finance-box">
+                        <h4>🟢 Net Profit</h4>
+                        <p id="totalFarmProfit">৳0</p>
+                    </div>
+
                 </div>
 
-                <div class="finance-box">
-                    <h4>📈 Total Income</h4>
-                    <p id="totalFarmIncome">৳0</p>
-                </div>
+                <label>Select Year</label>
+                <select id="farmYearSelect" onchange="loadSelectedFarmYear()">
+                    <option value="1">Year 1</option>
+                    <option value="2">Year 2</option>
+                    <option value="3">Year 3</option>
+                    <option value="4">Year 4</option>
+                    <option value="5">Year 5</option>
+                </select>
 
-                <div class="finance-box">
-                    <h4>💸 Total Expense</h4>
-                    <p id="totalFarmExpense">৳0</p>
-                </div>
+                <label>Year Title</label>
+                <input type="text" id="farmTitle" placeholder="Enter Year Title">
 
-                <div class="finance-box">
-                    <h4>🟢 Net Profit</h4>
-                    <p id="totalFarmProfit">৳0</p>
-                </div>
+                <label>Yearly Target</label>
+                <input type="text" id="farmTarget" placeholder="Enter Yearly Target">
+
+                <label>Calendar Year</label>
+                <input type="number" id="farmCalendarYear" placeholder="Enter Calendar Year">
+
+                <label>Progress (%)</label>
+                <input type="number" id="farmProgress" placeholder="Enter Progress (0-100)" min="0" max="100">
+
+                <label>Progress Status</label>
+                <select id="farmStatus">
+                    <option value="incomplete">Incomplete</option>
+                    <option value="complete">Complete</option>
+                </select>
+
+                <label>Investment (৳)</label>
+                <input type="number" id="farmInvestment" placeholder="Enter Investment">
+
+                <label>Income (৳)</label>
+                <input type="number" id="farmIncome" placeholder="Enter Income">
+
+                <label>Expense (৳)</label>
+                <input type="number" id="farmExpense" placeholder="Enter Expense">
+
+                <label>Farm Photo URL</label>
+                <input type="text" id="farmPhotoUrl" placeholder="Enter Photo URL">
+
+                <label>Upload Farm Photo</label>
+                <input type="file" id="farmPhotoFile" accept="image/*">
+
+                <button type="button" onclick="uploadRDSFarmPhoto()">
+                    📤 Upload Farm Photo
+                </button>
+
+                <button onclick="saveRDSFarmYear()">
+                    Save Farm Progress 💾
+                </button>
 
             </div>
-
-            <label>Select Year</label>
-            <select id="farmYearSelect" onchange="loadSelectedFarmYear()">
-                <option value="1">Year 1</option>
-                <option value="2">Year 2</option>
-                <option value="3">Year 3</option>
-                <option value="4">Year 4</option>
-                <option value="5">Year 5</option>
-            </select>
-
-            <label>Year Title</label>
-            <input type="text" id="farmTitle" placeholder="Enter Year Title">
-
-            <label>Yearly Target</label>
-            <input type="text" id="farmTarget" placeholder="Enter Yearly Target">
-
-            <label>Calendar Year</label>
-            <input type="number" id="farmCalendarYear" placeholder="Enter Calendar Year">
-
-            <label>Progress (%)</label>
-            <input type="number" id="farmProgress" placeholder="Enter Progress (0-100)" min="0" max="100">
-
-            <label>Progress Status</label>
-            <select id="farmStatus">
-                <option value="incomplete">Incomplete</option>
-                <option value="complete">Complete</option>
-            </select>
-
-            <label>Investment (৳)</label>
-            <input type="number" id="farmInvestment" placeholder="Enter Investment">
-
-            <label>Income (৳)</label>
-            <input type="number" id="farmIncome" placeholder="Enter Income">
-
-            <label>Expense (৳)</label>
-            <input type="number" id="farmExpense" placeholder="Enter Expense">
-
-            <label>Farm Photo URL</label>
-            <input type="text" id="farmPhotoUrl" placeholder="Enter Photo URL">
-
-            <label>Upload Farm Photo</label>
-            <input type="file" id="farmPhotoFile" accept="image/*">
-
-            <button type="button" onclick="uploadRDSFarmPhoto()">
-                📤 Upload Farm Photo
-            </button>
-
-            <button onclick="saveRDSFarmYear()">
-                Save Farm Progress 💾
-            </button>
-
         </div>
-    </div>
 
-</section>
+    </section>
 
 
-<!-- Contact Section -->
-<section id="contact">
+    <!-- Contact Section -->
+    <section id="contact">
 
-    <h2>Contact Me</h2>
+        <h2>Contact Me</h2>
 
-    <form class="contact-form" id="contact-form" action="https://formspree.io/f/mdegrode" method="POST">
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/mdegrode" method="POST">
 
-        <input type="text" name="name" placeholder="Your Name" required>
+            <input type="text" name="name" placeholder="Your Name" required>
 
-        <input type="email" name="email" placeholder="Your Email" required>
+            <input type="email" name="email" placeholder="Your Email" required>
 
-        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
 
-        <button type="submit" id="submit-btn">
-            Send Message
-        </button>
+            <button type="submit" id="submit-btn">
+                Send Message
+            </button>
 
-        <p id="form-status" role="status" aria-live="polite"></p>
+            <p id="form-status" role="status" aria-live="polite"></p>
 
-    </form>
+        </form>
 
-</section>
+    </section>
     <!-- Visitor Counter -->
 
     <div class="visitor-counter">
