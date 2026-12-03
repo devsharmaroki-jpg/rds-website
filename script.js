@@ -281,7 +281,7 @@ document.addEventListener("keydown", function (event) {
 // // Active Navigation on Scroll
 const navLinks = document.querySelectorAll("header nav a");
 
-const sectionIds = ["home", "about", "services", "contact"];
+const sectionIds = ["home", "about", "services", "gallery", "contact"];
 
 function updateActiveLink() {
     let currentSection = "home";
@@ -1069,4 +1069,39 @@ document.getElementById("farmPhotoViewerImg").addEventListener("wheel", function
     farmPhotoZoom = Math.max(1, Math.min(3, farmPhotoZoom));
 
     this.style.transform = `scale(${farmPhotoZoom})`;
+});
+
+
+// RDS Interactive Mouse Spotlight
+
+const hero = document.querySelector("#home");
+
+if (hero) {
+    hero.addEventListener("mousemove", function (e) {
+        const rect = hero.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        hero.style.setProperty("--mouse-x", `${x}px`);
+        hero.style.setProperty("--mouse-y", `${y}px`);
+    });
+}
+/* RDS Welcome - Stay Longer & Fly Away */
+
+
+// RDS Intro Screen Exit
+window.addEventListener("load", function () {
+    const intro = document.getElementById("rds-intro");
+
+    setTimeout(function () {
+        if (intro) {
+            intro.style.transition = "opacity 1.5s ease";
+            intro.style.opacity = "0";
+
+            setTimeout(function () {
+                intro.remove();
+            }, 1500);
+        }
+    }, 5000);
 });
